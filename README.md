@@ -1,4 +1,4 @@
-# ⚡ Solakon ONE Zero Export Blueprint (EN) - V317
+# ⚡ Solakon ONE Zero Export Blueprint (EN) - V318
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/d4nte85)
@@ -742,6 +742,8 @@ TM Lock:
 | Zone 1 (Aggressive) | Configured maximum | Only if different, no surplus, no charging mode |
 | Zone 2 / Charging (Mode 3) | 0 A | Only if different |
 | Idle (Mode 0) | Configured maximum | Only if different, no surplus |
+
+If the write command for the discharge current fails (from device integration 2.0.0 on, it reports failed write commands), the run continues (`continue_on_error`); the error shows in the trace and the log, and the output power is still regulated.
 
 ### kW → W Normalization
 

@@ -1,5 +1,5 @@
 blueprint:
-  name: Solakon ONE Zero Export (EN) - Dynamic & SOC-Controlled (V317)
+  name: Solakon ONE Zero Export (EN) - Dynamic & SOC-Controlled (V318)
   description: |
     Dynamic zero export for the Solakon ONE inverter with PI controller, SOC zone logic,
     optional surplus export (incl. surplus forecast entry), optional AC charging from external
@@ -282,7 +282,10 @@ blueprint:
 
           remote_timeout_countdown_sensor:
             name: ⏱️ Solakon ONE - Remote Timeout Countdown
-            description: Sensor showing the remaining timeout countdown.
+            description: |
+              Sensor showing the remaining timeout countdown.
+              ⚠️ Device integration 2.0.0 and later: disabled by default on new installations.
+              Settings → Devices & Services → Integrations → Solakon ONE → Configuration → Enable disabled entity
             default: sensor.solakon_one_remote_timeout_countdown
             selector:
               entity:
@@ -290,7 +293,10 @@ blueprint:
 
           active_power_number:
             name: ⚙️ Solakon ONE - Output Power Controller
-            description: The entity for setting the power setpoint (Remote Active Power).
+            description: |
+              The entity for setting the power setpoint (Remote Active Power).
+              ⚠️ Device integration 2.0.0 and later: disabled by default on new installations.
+              Settings → Devices & Services → Integrations → Solakon ONE → Configuration → Enable disabled entity
             default: number.solakon_one_remote_control_power
             selector:
               entity:
@@ -309,7 +315,10 @@ blueprint:
 
           remote_timeout_set_number:
             name: ⏲️ Solakon ONE - Mode Reset Timer
-            description: Used to set/reset the remote timeout (max. 3599 s).
+            description: |
+              Used to set/reset the remote timeout (max. 3599 s).
+              ⚠️ Device integration 2.0.0 and later: disabled by default on new installations.
+              Settings → Devices & Services → Integrations → Solakon ONE → Configuration → Enable disabled entity
             default: number.solakon_one_remote_control_timeout
             selector:
               entity:
@@ -335,7 +344,11 @@ blueprint:
 
           mode_select:
             name: 🔄 Solakon ONE - Operating Mode Selection
-            description: The entity for switching the operating mode (Remote Control Mode).
+            description: |
+              The entity for switching the operating mode (Remote Control Mode).
+              ⚠️ Device integration 2.0.0 and later: disabled by default on new installations.
+              Settings → Devices & Services → Integrations → Solakon ONE → Configuration → Enable disabled entity
+              ⚠️ The device integration's switch "Home Assistant control" must stay off while the blueprint regulates.
             default: select.solakon_one_remote_control_mode
             selector:
               entity:
@@ -2703,6 +2716,7 @@ actions:
           entity_id: !input max_discharge_current_number
         data:
           value: "{{ discharge_current_max }}"
+        continue_on_error: true
 
   # -------------------------------------------------------------------------------------------------
   # PI-GATE: ONLY execute when mode '1' or '3' AND (Zone 1 OR day)
@@ -2884,6 +2898,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: "{{ discharge_current_max }}"
+            continue_on_error: true
 
       # STEP 1b: Zone 0 (Surplus) — Stability buffer 2 A
       - conditions:
@@ -2897,6 +2912,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: 2
+            continue_on_error: true
 
       # STEP 1c: Zone 2 or AC/Tariff Charging — 0 A
       - conditions:
@@ -2911,6 +2927,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: 0
+            continue_on_error: true
 
   # STEP 2: Timeout Reset (Timer-Toggle T ↔ T − 1)
   - choose:

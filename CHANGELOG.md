@@ -5,7 +5,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [V318] – 2026-12-10
+
 ### Changed
+- **Write errors on the discharge current:** From device integration 2.0.0 on, a failed write command aborts the run. The four write commands for the discharge current (step 1 and idle discharge current) now carry `continue_on_error: true`; if the discharge current fails permanently, the output power is still regulated. Power, mode and timer still abort, the next run catches up (`solakon_one_zeroexport.yaml`, README).
+- Inputs mode, output power, mode reset timer and countdown: note that they are disabled on new installations from device integration 2.0.0 on; the mode input also names the switch "Home Assistant control".
 - README: notes on device integration 2.0.0 — remote control entities disabled on new installations, switch "Home Assistant control" must stay off.
 
 ## [V317] – 2026-11-21
