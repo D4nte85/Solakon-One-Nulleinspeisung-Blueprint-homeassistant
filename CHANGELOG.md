@@ -5,6 +5,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- README: notes on device integration 2.0.0 — remote control entities disabled on new installations, switch "Home Assistant control" must stay off.
+
 ## [V317] – 2026-11-21
 
 ### Added

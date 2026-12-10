@@ -393,6 +393,10 @@ Prevents oscillation between Case 0A/0B at a full battery when PV reads 0 — at
 
 > **Note on "Max. Discharge Current":** In the official Solakon Home Assistant integration the entity `number.solakon_one_maximum_discharge_current` is **disabled by default**. Enable it first in HA under the Solakon device among the **configuration entities** (Device → Entity → gear icon → "Enable"). Without this entity the discharge current cannot be controlled.
 
+> **Note on the remote control entities (device integration 2.0.0 and later):** On new installations Remote control mode (`select.solakon_one_remote_control_mode`), Remote control power, Remote control timeout and Remote timeout countdown are **disabled by default**. Enable them as described above before setting up the blueprint. Existing installations keep their entities and IDs.
+>
+> **Note on the switch "Home Assistant control" (device integration 2.0.0 and later):** The switch must stay **off** while the blueprint regulates. When it is on, the device integration writes its own mode and setpoint on every poll and regulates against the blueprint.
+
 ---
 
 ### 🎚️ Control Parameters
