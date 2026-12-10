@@ -283,7 +283,7 @@ blueprint:
           remote_timeout_countdown_sensor:
             name: ⏱️ Solakon ONE - Remote Timeout Countdown
             description: Sensor, der den verbleibenden Timeout-Countdown anzeigt.
-            default: sensor.solakon_one_fernsteuerung_zeituberschreitung
+            default: sensor.solakon_one_fernsteuerung_restzeit
             selector:
               entity:
                 domain: sensor

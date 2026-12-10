@@ -401,7 +401,7 @@ Verhindert Oszillation zwischen Fall 0A/0B bei vollem Speicher, wenn PV 0 misst 
 | **Solakon** | Solarleistung | `sensor.solakon_one_pv_leistung` | Aktuelle PV-Erzeugung in Watt |
 | **Solakon** | Ist-Leistung | `sensor.solakon_one_leistung` | Aktuelle AC-Ausgangsleistung in Watt |
 | **Solakon** | Batterieladestand (SOC) | `sensor.solakon_one_batterie_ladestand` | Ladestand in % |
-| **Solakon** | Remote Timeout Countdown | `sensor.solakon_one_fernsteuerung_zeituberschreitung` | Verbleibender Countdown |
+| **Solakon** | Remote Timeout Countdown | `sensor.solakon_one_fernsteuerung_restzeit` | Verbleibender Countdown |
 | **Solakon** | Ausgangsleistungsregler | `number.solakon_one_fernsteuerung_leistung` | Setzt Leistungs-Sollwert |
 | **Solakon** | Max. Entladestrom | `number.solakon_one_maximaler_entladestrom` | Setzt Entladestrom-Limit |
 | **Solakon** | Modus-Reset-Timer | `number.solakon_one_fernsteuerung_zeituberschreitung` | Timer-Toggle T ↔ T − 1 |
@@ -414,6 +414,10 @@ Verhindert Oszillation zwischen Fall 0A/0B bei vollem Speicher, wenn PV 0 misst 
 | **Helper** | Tarif-Lade-Zustand-Speicher | `input_boolean.solakon_tarif_laden_aktiv` | Nur wenn Tarif-Arbitrage aktiv. |
 
 > **Hinweis zum „Maximalen Entladestrom":** In der offiziellen Solakon Home-Assistant-Integration ist die Entität `number.solakon_one_maximaler_entladestrom` **standardmäßig deaktiviert**. Wird sie nicht gefunden bzw. als „unbekannte Entität" angezeigt, muss sie zunächst in HA unter dem Solakon-Gerät bei den **Konfigurations-Entitäten** aktiviert werden (Gerät → Entität → Zahnrad → „Aktivieren"). Ohne diese Entität kann der Entladestrom nicht gesteuert werden.
+
+> **Hinweis zu den Fernsteuerungs-Entitäten (Geräteintegration ab 2.0.0):** Bei neuen Installationen sind Modus fernsteuern (`select.solakon_one_modus_fernsteuern`), Fernsteuerung Leistung, Fernsteuerung Zeitüberschreitung und Fernsteuerung Restzeit **standardmäßig deaktiviert**. Vor der Einrichtung des Blueprints wie oben beschrieben aktivieren. Bestehende Installationen behalten ihre Entitäten und IDs.
+>
+> **Hinweis zum Schalter „Steuerung durch Home Assistant“ (Geräteintegration ab 2.0.0):** Der Schalter muss **aus** bleiben, solange der Blueprint regelt. Ist er an, schreibt die Geräteintegration bei jeder Abfrage eigenen Modus und Sollwert und regelt gegen den Blueprint.
 
 ---
 

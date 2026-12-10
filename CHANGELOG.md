@@ -5,6 +5,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [Unreleased]
 
+### Geändert
+- **Countdown-Default:** `sensor.solakon_one_fernsteuerung_restzeit` statt `sensor.solakon_one_fernsteuerung_zeituberschreitung`; so heißt der Sensor ab Geräteintegration 2.0.0 auf neuen Installationen. Bestehende Instanzen behalten die alte ID und müssen nichts ändern (`solakon_one_nulleinspeisung.yaml`, README).
+- README: Hinweise zur Geräteintegration 2.0.0 — Fernsteuerungs-Entitäten auf neuen Installationen deaktiviert, Schalter „Steuerung durch Home Assistant“ muss aus bleiben.
+
 ## [V317] – 2026-11-21
 
 ### Hinzugefügt
