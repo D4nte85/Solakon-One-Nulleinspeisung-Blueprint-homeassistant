@@ -1,5 +1,5 @@
 blueprint:
-  name: Solakon ONE Nulleinspeisung (DE) - Dynamisch & SOC-Gesteuert (V317)
+  name: Solakon ONE Nulleinspeisung (DE) - Dynamisch & SOC-Gesteuert (V318)
   description: |
     Dynamische Nulleinspeisung für den Solakon ONE Wechselrichter mit PI-Regler, SOC-Zonenlogik,
     optionalem Surplus (inkl. Surplus-Forecast-Eintritt), optionalem AC Laden,
@@ -282,7 +282,10 @@ blueprint:
 
           remote_timeout_countdown_sensor:
             name: ⏱️ Solakon ONE - Remote Timeout Countdown
-            description: Sensor, der den verbleibenden Timeout-Countdown anzeigt.
+            description: |
+              Sensor, der den verbleibenden Timeout-Countdown anzeigt.
+              ⚠️ Geräteintegration ab 2.0.0: auf neuen Installationen standardmäßig deaktiviert.
+              Einstellungen → Geräte & Dienste → Integrationen → Solakon ONE → Konfiguration → Deaktivierte Entität aktivieren
             default: sensor.solakon_one_fernsteuerung_restzeit
             selector:
               entity:
@@ -290,7 +293,10 @@ blueprint:
 
           active_power_number:
             name: ⚙️ Solakon ONE - Ausgangsleistungsregler
-            description: Die Entität zum Setzen des Leistungs-Sollwerts (Remote Active Power).
+            description: |
+              Die Entität zum Setzen des Leistungs-Sollwerts (Remote Active Power).
+              ⚠️ Geräteintegration ab 2.0.0: auf neuen Installationen standardmäßig deaktiviert.
+              Einstellungen → Geräte & Dienste → Integrationen → Solakon ONE → Konfiguration → Deaktivierte Entität aktivieren
             default: number.solakon_one_fernsteuerung_leistung
             selector:
               entity:
@@ -309,7 +315,10 @@ blueprint:
 
           remote_timeout_set_number:
             name: ⏲️ Solakon ONE - Modus-Reset-Timer
-            description: Dient zum Setzen/Zurücksetzen des Fernsteuerungs-Timeouts (max. 3599 s).
+            description: |
+              Dient zum Setzen/Zurücksetzen des Fernsteuerungs-Timeouts (max. 3599 s).
+              ⚠️ Geräteintegration ab 2.0.0: auf neuen Installationen standardmäßig deaktiviert.
+              Einstellungen → Geräte & Dienste → Integrationen → Solakon ONE → Konfiguration → Deaktivierte Entität aktivieren
             default: number.solakon_one_fernsteuerung_zeituberschreitung
             selector:
               entity:
@@ -335,7 +344,11 @@ blueprint:
 
           mode_select:
             name: 🔄 Solakon ONE - Betriebsmodus-Auswahl
-            description: Die Entität zum Umschalten des Betriebsmodus (Remote Control Mode).
+            description: |
+              Die Entität zum Umschalten des Betriebsmodus (Remote Control Mode).
+              ⚠️ Geräteintegration ab 2.0.0: auf neuen Installationen standardmäßig deaktiviert.
+              Einstellungen → Geräte & Dienste → Integrationen → Solakon ONE → Konfiguration → Deaktivierte Entität aktivieren
+              ⚠️ Der Schalter „Steuerung durch Home Assistant“ der Geräteintegration muss aus bleiben, solange der Blueprint regelt.
             default: select.solakon_one_modus_fernsteuern
             selector:
               entity:
@@ -2703,6 +2716,7 @@ actions:
           entity_id: !input max_discharge_current_number
         data:
           value: "{{ discharge_current_max }}"
+        continue_on_error: true
 
   # -------------------------------------------------------------------------------------------------
   # PI-GATE: NUR ausführen wenn Modus '1' oder '3' UND (Zone 1 ODER Tag)
@@ -2883,6 +2897,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: "{{ discharge_current_max }}"
+            continue_on_error: true
 
       # SCHRITT 1b: Zone 0 (Surplus) — Stabilitätspuffer 2 A
       - conditions:
@@ -2896,6 +2911,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: 2
+            continue_on_error: true
 
       # SCHRITT 1c: Zone 2 oder AC/Tarif-Laden — 0 A
       - conditions:
@@ -2910,6 +2926,7 @@ actions:
               entity_id: !input max_discharge_current_number
             data:
               value: 0
+            continue_on_error: true
 
   # SCHRITT 2: Timeout-Reset (Timer-Toggle T ↔ T − 1)
   - choose:

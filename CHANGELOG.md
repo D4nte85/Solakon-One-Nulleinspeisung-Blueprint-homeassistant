@@ -5,7 +5,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [Unreleased]
 
+## [V318] – 2026-12-10
+
 ### Geändert
+- **Schreibfehler beim Entladestrom:** Ab Geräteintegration 2.0.0 bricht ein gescheiterter Schreibbefehl den Lauf ab. Die vier Schreibbefehle für den Entladestrom (Schritt 1 und Ruhe-Entladestrom) tragen jetzt `continue_on_error: true`; scheitert der Entladestrom dauerhaft, wird die Ausgangsleistung trotzdem geregelt. Leistung, Modus und Timer brechen weiter ab, der nächste Lauf holt sie nach (`solakon_one_nulleinspeisung.yaml`, README).
+- Eingaben Modus, Ausgangsleistung, Modus-Reset-Timer und Countdown: Hinweis, dass sie ab Geräteintegration 2.0.0 auf neuen Installationen deaktiviert sind; an der Modus-Eingabe zusätzlich der Schalter „Steuerung durch Home Assistant“.
 - **Countdown-Default:** `sensor.solakon_one_fernsteuerung_restzeit` statt `sensor.solakon_one_fernsteuerung_zeituberschreitung`; so heißt der Sensor ab Geräteintegration 2.0.0 auf neuen Installationen. Bestehende Instanzen behalten die alte ID und müssen nichts ändern (`solakon_one_nulleinspeisung.yaml`, README).
 - README: Hinweise zur Geräteintegration 2.0.0 — Fernsteuerungs-Entitäten auf neuen Installationen deaktiviert, Schalter „Steuerung durch Home Assistant“ muss aus bleiben.
 

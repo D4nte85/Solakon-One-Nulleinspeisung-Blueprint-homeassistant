@@ -1,4 +1,4 @@
-# ⚡ Solakon ONE Nulleinspeisung Blueprint (DE) - V317
+# ⚡ Solakon ONE Nulleinspeisung Blueprint (DE) - V318
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/d4nte85)
@@ -688,6 +688,8 @@ Zone 2 (cycle = off):                   Min(Hard Limit, Max(0, PV - pv_charge_re
 | Zone 1 (Aggressiv) | Konfigurierter Maximalwert | Nur wenn abweichend und kein Surplus, kein AC/Tarif-Laden |
 | Zone 2 / AC/Tarif-Laden (Modus 3) | 0 A | Nur wenn abweichend |
 | Ruhe (Modus 0) | Konfigurierter Maximalwert | Nur wenn abweichend und kein Surplus |
+
+Scheitert der Schreibbefehl für den Entladestrom (ab Geräteintegration 2.0.0 meldet sie gescheiterte Schreibbefehle), läuft der Lauf weiter (`continue_on_error`); der Fehler steht im Trace und im Log, die Ausgangsleistung wird trotzdem geregelt.
 
 ---
 
